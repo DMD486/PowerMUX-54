@@ -4,7 +4,7 @@
 bricks, so either brick can fail or lose power without the device going down. It is rated for 3.9 A continuous and uses
 5.5 × 2.1 mm DC jacks. Green LEDs show each input, a red LED flashes and an isolated alarm contact opens when an input is lost.
 
-**Status:** design files coming soon. Rev F boards are on order.
+**Status:** design files coming soon. Rev F boards are being ordered.
 
 Product names only ever describe compatibility; this project is not affiliated with any device maker.
 
