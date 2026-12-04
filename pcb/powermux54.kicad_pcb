@@ -39176,7 +39176,7 @@
 			)
 		)
 	)
-	(gr_text "rev F  54V 3.9A max"
+	(gr_text "rev F  54V 5A max"
 		(at 35.4 6 0)
 		(layer "F.SilkS")
 		(uuid "c32afcb5-fdd5-42ea-9c03-8bb88cebe29d")
@@ -39286,10 +39286,10 @@
 			)
 		)
 	)
-	(gr_text "Dual 54V DC redundant power, 3.9A max"
+	(gr_text "Dual 54V DC redundant power, 5A max"
 		(at 60.5 16.85 0)
 		(layer "B.SilkS")
-		(uuid "cab23009-06f4-408b-95db-4de7ee3a8c4a")
+		(uuid "fae246ae-a8c2-4d23-9706-e705e5a8052b")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39301,7 +39301,7 @@
 	(gr_text "A OK  green: input A present, 49V or more"
 		(at 60.5 20.45 0)
 		(layer "B.SilkS")
-		(uuid "ca16129c-f0a4-4fde-9fe3-6c1e71056cf6")
+		(uuid "169880e0-8a58-4d2f-86d8-1f712490045b")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39313,7 +39313,7 @@
 	(gr_text "B OK  green: input B present, 49V or more"
 		(at 60.5 21.75 0)
 		(layer "B.SilkS")
-		(uuid "0b615f00-becf-4b1c-a1fd-1bb64e81e86c")
+		(uuid "c4c56c3b-c479-464a-9d4f-78378858aa92")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39325,7 +39325,7 @@
 	(gr_text "OUT  green: output is powered"
 		(at 60.5 23.05 0)
 		(layer "B.SilkS")
-		(uuid "3d4b37a9-1a10-42f7-a43f-3407b25d9c98")
+		(uuid "1588bdc8-d058-4b05-9c0b-a12200591c9d")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39337,7 +39337,7 @@
 	(gr_text "ALM  red: flashes while A or B is down"
 		(at 60.5 24.35 0)
 		(layer "B.SilkS")
-		(uuid "f5ca2fdc-7b7f-43b3-b1c3-9282602b98a9")
+		(uuid "97f7b5d6-c4ba-46f6-9da3-504d62246846")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39349,7 +39349,7 @@
 	(gr_text "Isolated: 1 = +  2 = -"
 		(at 67.5 39.4 0)
 		(layer "B.SilkS")
-		(uuid "34d3477d-a6ae-41f9-a951-d608d6f46fdd")
+		(uuid "10113e82-447e-4f11-bc44-d7286a53090a")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39361,7 +39361,7 @@
 	(gr_text "CLOSED = both inputs OK"
 		(at 67.5 40.7 0)
 		(layer "B.SilkS")
-		(uuid "91f1c9b1-dfa5-45b9-b924-370d29201251")
+		(uuid "b80719bf-61ac-404e-bf54-54a8d6702612")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39373,7 +39373,7 @@
 	(gr_text "OPEN = input lost, or no power"
 		(at 67.5 42 0)
 		(layer "B.SilkS")
-		(uuid "50442c58-f096-4d3f-bccb-0c2569eb0193")
+		(uuid "9c820244-2fdb-46f5-a604-f5b34003c07c")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39385,7 +39385,7 @@
 	(gr_text "Clears itself. Max 35V 50mA"
 		(at 67.5 43.2 0)
 		(layer "B.SilkS")
-		(uuid "445ef1bf-39b3-4dc0-b0d6-a2b15dad68ae")
+		(uuid "5c5a9628-30e2-4853-937a-76329df36821")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39397,7 +39397,7 @@
 	(gr_text "TEST = simulate loss of A"
 		(at 67.5 44.8 0)
 		(layer "B.SilkS")
-		(uuid "f0c4d418-0a31-4bb9-9a17-a8187d877c43")
+		(uuid "030a579a-1ca3-437f-a850-7c463d4ea6e0")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39409,7 +39409,7 @@
 	(gr_text "Licence: CERN-OHL-W v2"
 		(at 67.5 48.4 0)
 		(layer "B.SilkS")
-		(uuid "226c9ae1-d69f-4827-a5c0-03bbeb3d2341")
+		(uuid "03340e9e-79f4-4369-9c7c-885273e9dc3b")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39421,7 +39421,7 @@
 	(gr_text "CERN OHL v2 Weakly Reciprocal"
 		(at 67.5 49.7 0)
 		(layer "B.SilkS")
-		(uuid "509219bc-8232-4aec-9a31-c7d414f6e240")
+		(uuid "3e43b089-afdf-49d0-8ac4-b486840be66f")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39433,7 +39433,7 @@
 	(gr_text "github.com/DMD486/PowerMUX-54"
 		(at 67.5 51 0)
 		(layer "B.SilkS")
-		(uuid "91cf6b5b-eab2-43dc-a5fe-66eba856eeef")
+		(uuid "42de0107-6782-4d34-bcab-73819330c04f")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -39445,7 +39445,7 @@
 	(gr_text "LEDS (front edge)"
 		(at 60.5 19.05 0)
 		(layer "B.SilkS")
-		(uuid "e8662bbf-d9e0-49bd-a990-ff3de79e1ebe")
+		(uuid "2c3c575e-399e-4cb9-ba31-939a7f82ce2b")
 		(effects
 			(font
 				(size 1 1)
@@ -39457,7 +39457,7 @@
 	(gr_text "ALARM CONTACT J4"
 		(at 67.5 38 0)
 		(layer "B.SilkS")
-		(uuid "81c2a778-740a-46c9-b2f7-2158c725b887")
+		(uuid "f4b3297b-12bb-4eef-8cb1-13f978508e25")
 		(effects
 			(font
 				(size 1 1)
@@ -39469,7 +39469,7 @@
 	(gr_text "OPEN SOURCE HARDWARE"
 		(at 67.5 47 0)
 		(layer "B.SilkS")
-		(uuid "1e7ed3e8-5f4f-4c8f-813f-627df10d8814")
+		(uuid "f5733ede-acb5-4173-9aa5-b9a9c6f54441")
 		(effects
 			(font
 				(size 1 1)
@@ -39481,7 +39481,7 @@
 	(gr_text "PowerMUX 54  rev F"
 		(at 60.5 14.5 0)
 		(layer "B.SilkS")
-		(uuid "df5e21ac-6245-41fc-ad8a-6d677c6d9fd6")
+		(uuid "58910003-3872-43fb-843a-b8a5504a733c")
 		(effects
 			(font
 				(size 1.4 1.4)

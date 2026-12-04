@@ -156,7 +156,7 @@ def nfet(x, y, ref, pn, gate_net):
 add(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#ffffff"/>')
 add(f'<rect x="10" y="10" width="{W-20}" height="{H-20}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>')
 text(30, 44, "PowerMUX 54 Solid State ATS", 22, weight="bold")
-text(30, 68, "54 V dual-input ideal-diode OR, up to 3.9 A · 2× LM5050-1 + 2× N-MOSFET · self-clearing diagnostics · rev F", 14, color="#475569")
+text(30, 68, "54 V dual-input ideal-diode OR, up to 5 A · 2× LM5050-1 + 2× N-MOSFET · self-clearing diagnostics · rev F", 14, color="#475569")
 text(W - 30, 44, "Blue = power path (≥5 mm pours, 1 oz)", 13, "end", color=BLUE)
 text(W - 30, 64, "Yellow flags = net labels (same name = connected)", 13, "end", color="#92400e")
 

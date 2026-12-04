@@ -26,7 +26,7 @@ REVISION = "F"
 # mirrored, so in board coordinates it runs from x towards smaller x.
 BACK_LINES = [
     (f"PowerMUX 54  rev {REVISION}", 60.5, 14.50, 1.4, True),
-    ("Dual 54V DC redundant power, 3.9A max", 60.5, 16.85, 0.8, False),
+    ("Dual 54V DC redundant power, 5A max", 60.5, 16.85, 0.8, False),
     ("LEDS (front edge)", 60.5, 19.05, 1.0, True),
     ("A OK  green: input A present, 49V or more", 60.5, 20.45, 0.8, False),
     ("B OK  green: input B present, 49V or more", 60.5, 21.75, 0.8, False),

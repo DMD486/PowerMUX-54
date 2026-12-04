@@ -7,7 +7,7 @@ bricks at once. If either brick fails, is unplugged or loses mains power, the ot
 interruption. The device never reboots. LEDs, a flashing alarm light and an isolated alarm contact tell you which brick is
 down.
 
-It is rated for **3.9 A continuous**, which covers the common 54 V adapter sizes, and it uses ordinary **5.5 × 2.1 mm
+It is rated for **5 A continuous**, which covers the common 54 V adapter sizes, and it uses ordinary **5.5 × 2.1 mm
 barrel jacks**:
 
 | Adapter | Output | Example devices |
@@ -16,7 +16,7 @@ barrel jacks**:
 | 210 W | 54 V / 3.9 A | UniFi Switch Flex 2.5G PoE |
 
 It works with any device that takes 54 V DC on a 5.5 × 2.1 mm plug (11.5 mm barrel), centre positive, and draws up to
-3.9 A. Product names here only describe compatibility; this project is not affiliated with any of those companies, and
+5 A. Product names here only describe compatibility; this project is not affiliated with any of those companies, and
 nothing on the board or the case carries a third-party brand.
 
 It is the 54 V sister of the **[PowerMUX 5C](https://github.com/DMD486/PowerMUX-5C)**, which does the same job for 5 V
@@ -24,7 +24,7 @@ USB-C devices. See [PowerMUX 54 and PowerMUX 5C](#powermux-54-and-powermux-5c) f
 together.
 
 > **Project status: built.** Rev F boards have been built and assembled by JLCPCB (photos below). The files here are
-> rev F with an updated silkscreen: a printed legend and the PowerMUX logo on the back, and a larger open-source-hardware
+> rev F with an updated silkscreen: the 5 A rating, a printed legend and the PowerMUX logo on the back, and a larger open-source-hardware
 > logo on the front. The only copper change is two ground stitching vias removed from under the new back logo (see
 > [Revision history](#revision-history)). The 3D-printed case has been printed once; its lid has one fix since, not yet
 > reprinted. Run the bring-up test below on each board you build.
@@ -61,8 +61,8 @@ A single power brick is the most common single point of failure for a router, ga
   never pull the output down. For a PoE switch, every device it powers stays up too.
 - **UPS plus mains.** Plug one brick into a UPS and the other straight into the wall, or into two different circuits.
   Either can drop out and the device stays up.
-- **Almost no power loss.** The board drops about 0.1 V at the full 3.9 A, mostly in the jack contacts. The MOSFETs
-  dissipate at most 0.18 W each; a Schottky diode would lose about 0.6 V and 2.3 W at that current.
+- **Almost no power loss.** The board drops about 0.16 V at the full 5 A, mostly in the jack contacts. The MOSFETs
+  dissipate at most 0.3 W each; a Schottky diode would lose about 0.6 V and 3 W at that current.
 - **It catches a sagging brick, not just a dead one.** Each input has a precise **49 V** detector, so a brick that is
   failing and drooping is flagged before it drops out completely.
 - **You can see and monitor what failed.** Green LEDs show each input's state, a red LED flashes when either input is down,
@@ -85,7 +85,7 @@ supply voltages.
 
 | | **PowerMUX 54** (this project) | [**PowerMUX 5C**](https://github.com/DMD486/PowerMUX-5C) |
 |---|---|---|
-| Supply | **54 V DC**, up to 3.9 A (210 W) | **5 V USB-C**, up to 5 A (25 W) |
+| Supply | **54 V DC**, up to 5 A (270 W) | **5 V USB-C**, up to 5 A (25 W) |
 | Typical devices | 54 V gateways, routers and PoE switches (e.g. UniFi Cloud Gateway Fiber, Switch Flex 2.5G PoE) | 5 V USB-C gear (e.g. UniFi Cloud Gateway Max) |
 | Connectors | 5.5 × 2.1 mm barrel jacks: IN A, IN B, OUT (J5), plus solder pads for an output pigtail (J3) | Three USB-C receptacles: IN A, IN B, OUT |
 | Ideal-diode controller / MOSFET | TI LM5050-1 / Infineon BSC070N10NS3G (100 V, 7 mΩ) | MX74700T / Infineon BSC0906NS (30 V, 4.5 mΩ) |
@@ -219,7 +219,7 @@ design calculations.
   and nothing back-feeds into the inputs, but the redundancy is bypassed: with only a J5 brick the device runs straight
   from it and the alarm (correctly) reports that neither input is in use. With bricks on the inputs as well, all three
   feed the output, which isn't a designed operating mode. The case labels J5 **OUT** and the inputs **IN A** and **IN B**.
-- **Cable drop:** about 0.08 V for 0.5 m of 18 AWG at 3.9 A, so the device sees at least ~53.7 V from a 54 V brick.
+- **Cable drop:** about 0.12 V for 0.5 m of 18 AWG at 5 A, so the device sees at least ~53.5 V from a 54 V brick.
 
 ## Having the board made
 
@@ -381,6 +381,7 @@ Everything is meant to be changed:
 | `index.html` | The project web page (GitHub Pages) |
 | `schematic.svg` / `schematic.png` | Schematic drawing |
 | `tools_gen_schematic.py` | Script that regenerates `schematic.svg` |
+| `CURRENT_RATING.md` | The current-rating calculation: every limit in the power path and its margin at 5 A |
 | `BOM_JLCPCB_SMT.csv` | Bill of materials in JLCPCB's upload format (28 lines): every SMD part plus J1, J2, J4 and J5, which JLC hand-solders |
 | `BOM_THT_hand_solder.csv` | What you fit yourself: the output pigtail (J3), plus the optional, unpopulated C4 |
 | `pcb/` | KiCad 10 board, generation and routing scripts, custom footprints, DRC report and renders. See [`pcb/README.md`](pcb/README.md) |
@@ -395,7 +396,7 @@ Everything is meant to be changed:
 
 | Rev | Changes |
 |---|---|
-| **F** (current files, silkscreen update of 2026-12-04) | **Back:** a printed legend explaining each LED, the alarm contact and the licence, and the PowerMUX logo along the rear edge, replacing JLC's order-number placeholder. **Front:** the open-source-hardware logo grows from 6.8 to 8.0 mm wide. Two ground stitching vias under the new back logo are removed; nothing else in the copper changed, and the BOM and placement file are unchanged. |
+| **F** (current files, silkscreen update of 2026-12-04) | **Rating:** 5 A instead of 3.9 A, on the front ("54V 5A max") and in the back legend; see [`CURRENT_RATING.md`](CURRENT_RATING.md). The built boards say 3.9 A and are otherwise the same. **Back:** a printed legend explaining each LED, the alarm contact and the licence, and the PowerMUX logo along the rear edge, replacing JLC's order-number placeholder. **Front:** the open-source-hardware logo grows from 6.8 to 8.0 mm wide. Two ground stitching vias under the new back logo are removed; nothing else in the copper changed, and the BOM and placement file are unchanged. |
 | **F** (as built) | Named PowerMUX 54. 72 × 58.5 mm (27 % smaller than rev E), inputs on the rear edge and outputs on the front, 11 mm-tall jacks so the case is 23.1 mm tall. J3 pigtail pads plus a fitted J5 output jack. Hand-routed power paths with an 11 mm bottom-layer output strip. No bulk capacitor (three 100 nF ceramics, optional C4). Test pads for VOUT, RAIL, REF and GND. Every part except the LEDs has a readable designator. All through-hole parts hand-soldered by JLC. |
 | A–E | Development versions: rev C moved to two LM5050-1 ideal diodes; rev D added the flashing red LED and the isolated alarm contact; rev E added the precise 49 V detectors, the TEST button and self-clearing alarms. |
 
@@ -502,16 +503,20 @@ Use this to enter the schematic in EasyEDA or KiCad. It lists only the pins the 
 | **GND** | J1.2, J2.2, J3.2, J5.2, C1.2, C2.2, C3.2, C13.2, C14.2, C4.−, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C12.2, D1.A, D2.A, D3.A, D4.A, D5.A, D6.K, D7.K, D8.K, R11.2, TP4, R14.2, R24.2, R29.2, U1.2, U1.3, U2.2, U2.3, U3.4, U5.4, U6.A, Q4.S, SW1.b |
 | no connect | J1.3, J2.3, J5.3 |
 
-### Design calculations: power path (at 3.9 A)
+### Design calculations: power path (at 5 A)
 
 | Item | Drop | Heat |
 |---|---|---|
-| Jack contacts (DC-005, ~10–30 mΩ) | 0.04–0.12 V | 0.15–0.46 W |
-| MOSFET (7 mΩ; ~12 mΩ when hot) | 0.03–0.05 V | 0.11–0.18 W |
-| Copper (5 mm pours and the 11 mm bottom strip) | < 0.01 V | — |
-| **Board total** | **≈ 0.1 V typical, ≤ 0.18 V worst** | **< 0.5 W, plus ~0.35 W for the diagnostics** |
+| Input jack contacts (DC-005, pin and sleeve, ~10–30 mΩ each) | 0.10–0.30 V | 0.5–1.5 W |
+| MOSFET (7 mΩ; ~12 mΩ when hot) | 0.04–0.06 V | 0.18–0.30 W |
+| Copper (5 mm pours and the 11 mm bottom strip) | ≈ 0.02 V | ≈ 0.1 W |
+| **Board total** | **≈ 0.16 V typical, ≤ 0.38 V worst** | **≈ 0.8 W typical, ≤ 1.9 W worst, plus ~0.35 W for the diagnostics** |
 
-- **MOSFETs:** below ~3 A the LM5050 holds the drop at ~22 mV. At 3.9 A the drop is I × R: 0.18 W hot, about +10 °C with
+The 5 A rating is the DC-005-5A jacks' current rating (they are listed at 5 A, 24 V, −20 to +70 °C), so at 5 A they
+run at their full rating. The copper and MOSFETs are good for about 10 A. Every limit and its margin is in
+[`CURRENT_RATING.md`](CURRENT_RATING.md).
+
+- **MOSFETs:** below ~3 A the LM5050 holds the drop at ~22 mV. At 5 A the drop is I × R: 0.30 W hot, about +18 °C with
   ≥ 2 cm² of drain copper.
 - **Switchover:** the backup MOSFET's built-in diode carries the load for ~0.6 ms while its gate charges (≈ 2 mJ).
 - **LM5050-1 ratings:** operating range 5–75 V, absolute maximum 100 V. Because the gate rides 12 V above IN, IN spikes
@@ -564,9 +569,9 @@ EL817); the jacks, terminal, BSS123 and SMAJ58A carried none.
 
 1. **Stack-up:** 2 layers, 1 oz copper, 1.6 mm thick. Both layers are GND fill wherever there's no power copper, stitched
    with vias. The bottom layer carries an 11 mm-wide VOUT strip from the MOSFET drains to the outputs, and the Q3 drain
-   heat spreader. The 3.9 A return flows in the bottom GND on the left side and in the top GND fill, so don't cut those
+   heat spreader. The 5 A return flows in the bottom GND on the left side and in the top GND fill, so don't cut those
    with traces under the power path.
-2. **Power copper:** at 3.9 A on 1 oz outer copper, 2 mm ≈ 10 °C rise, 3 mm ≈ 5 °C, 5 mm ≈ 2 °C. Every power path is a
+2. **Power copper:** at 5 A on 1 oz outer copper, 2 mm ≈ 17 °C rise, 3 mm ≈ 9 °C, 5 mm ≈ 4 °C. Every power path is a
    pour at least 5 mm wide where the board allows, and the shared drain pour (≥ 2 cm²) is the MOSFETs' heatsink.
 3. **LM5050 placement:** right beside its MOSFET. IN (pin 4) and OUT (pin 6) run as their **own thin traces** to the
    MOSFET source and drain pads (they are sense lines). Short GATE traces. C5/C6 at VS, D4/D5 at IN.

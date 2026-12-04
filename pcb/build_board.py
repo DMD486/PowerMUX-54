@@ -279,7 +279,7 @@ for gref, gname, gx, gy, back in ((("G1", "PowerMUX_Logo", 36.0, 20.7, False), (
     if back:
         g.Flip(g.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
 silk("Solid State ATS", 35.4, 3.6, 1.2, bold=True)
-silk("rev F  54V 3.9A max", 35.4, 6.0, 0.8)
+silk("rev F  54V 5A max", 35.4, 6.0, 0.8)
 silk("IN A 54V", 13.5, 15.3)
 silk("IN B 54V", 58.5, 15.3)
 silk("OUTPUT jack", 26.0, 44.1, 0.8)

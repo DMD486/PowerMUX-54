@@ -102,7 +102,8 @@ Limits of the check:
 | Light pipe ×4 | Head down (as exported) | Clear or natural PETG, 100 % infill. Each is 13.9 mm long. Print all four together with a brim. |
 
 - **Printer:** a standard 0.4 mm nozzle and 0.2 mm layers or finer. The base and lid together need about 160 × 70 mm of bed, so they fit a 180 × 180 mm bed (Bambu Lab A1 mini) side by side.
-- **Material:** PETG is recommended. PLA is fine for the heat: the board dissipates under 1 W.
+- **Material:** PETG is recommended. PLA is fine for the heat: the board dissipates about 1.2 W at the full 5 A, up to
+  about 2.2 W with worn jack contacts.
 
 ## Rebuilding the STLs
 
