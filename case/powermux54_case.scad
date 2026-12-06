@@ -24,9 +24,14 @@ standoff_h = 4;            // floor top to PCB bottom. The jacks, terminal and p
 above = 13.5;              // PCB top to lid underside. Tallest parts: the DC jacks (11.0 mm), which reach the rear and
                            // front walls under the lid's 2 mm locating lip: lip bottom 11.5 mm, so 0.5 mm clear. The
                            // KF301 terminal is 10.0 mm.
-                           // Screws: M3 x 18 (lid 2 - 1.6 head recess + 13.5 + board 1.6 = 15.5 mm, leaving 2.5 mm in the insert)
-insert_d = 4.0;  insert_h = 4.8; // M3 heat-set insert, up to 4.8 mm long (e.g. M3 x 4). The hole is blind: it stops 1.2 mm
-                                 // above the bottom, so the underside of the case is completely flat.
+                           // Screws: M3 x 20 (M3 x 18 is hard to find). The head seats 21.5 mm above the case bottom, so a
+                           // 20 mm screw's tip ends 1.5 mm above the bottom: it passes right through the insert and into
+                           // the empty hole below it, 0.9 mm short of the hole's floor. M3 x 18 also works (2.5 mm in the
+                           // insert); M3 x 16 is too short (0.5 mm).
+insert_d = 4.0;  insert_h = 4.8; // M3 heat-set insert, up to 4.8 mm long (e.g. M3 x 4), pressed flush with the standoff top
+insert_floor = 0.6;              // the insert hole is blind: it stops this far above the bottom, so the underside of the
+                                 // case is still completely flat. (Before 2026-12-05 the floor filled the hole back in up
+                                 // to 2.0 mm, so a 20 mm screw hit bottom 0.5 mm before its head seated.)
 screw_clear = 3.4;
 
 function bx(x) = pcb_w - x;    // KiCad x -> case x (see the note at the top)
@@ -87,6 +92,8 @@ module rear_text(x, s)  { translate([x, out_y0 + engrave, 1.2]) rotate([90, 0, 0
 module front_text(x, s) { translate([x, out_y1 - engrave, 1.2]) rotate([90, 0, 180]) linear_extrude(1) text(s, size = 3.4, halign = "center", font = FONT); }
 
 module base() {
+  difference() {
+   union() {
     difference() {
         rounded_box(out_x0, out_y0, out_x1, out_y1, lid_z);
         translate([0, 0, floor_t]) rounded_box(in_x0, in_y0, in_x1, in_y1, lid_z, r = 1);
@@ -102,10 +109,12 @@ module base() {
         if (pigtail) front_text(bx(pigtail_x), "OUT");
         front_text(bx((alarm_x[0] + alarm_x[1]) / 2), "ALARM");
     }
-    for (h = holes) translate([bx(h[0]), h[1], 0]) difference() {
-        cylinder(d = 7.5, h = pcb_z);
-        translate([0, 0, pcb_z - insert_h]) cylinder(d = insert_d, h = insert_h + 0.01);
-    }
+    for (h = holes) translate([bx(h[0]), h[1], 0]) cylinder(d = 7.5, h = pcb_z);    // standoffs
+   }
+   // insert holes, cut after the floor is added so they really go down to insert_floor (they used to stop at the
+   // floor's top, 2.0 mm up, so a 20 mm screw bottomed out before its head seated)
+   for (h = holes) translate([bx(h[0]), h[1], insert_floor]) cylinder(d = insert_d, h = pcb_z - insert_floor + 0.01);
+  }
 }
 
 // lid text reads correctly for someone standing at the front of the box
@@ -134,7 +143,7 @@ module lid() {
             }
             translate([bx(sw[0]), sw[1], -(above - sw_top - 1)]) cylinder(d = 5.5, h = above - sw_top - 1);  // TEST guide
         }
-        for (h = holes) translate([bx(h[0]), h[1], 0]) {                     // M3 x 18 cap screws
+        for (h = holes) translate([bx(h[0]), h[1], 0]) {                     // M3 x 20 cap screws
             translate([0, 0, -above - 1]) cylinder(d = screw_clear, h = above + lid_t + 2);
             translate([0, 0, lid_t - head_h]) cylinder(d = head_d, h = head_h + 1);   // head recess: top 1.6 mm only
         }

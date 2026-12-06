@@ -26,7 +26,7 @@ together.
 > **Project status: built.** Rev F boards have been built and assembled by JLCPCB (photos below). The files here are
 > rev F with an updated silkscreen: the 5 A rating, a printed legend and the PowerMUX logo on the back, and a larger open-source-hardware
 > logo on the front. The only copper change is two ground stitching vias removed from under the new back logo (see
-> [Revision history](#revision-history)). The 3D-printed case has been printed once; its lid has two fixes since, not yet
+> [Revision history](#revision-history)). The 3D-printed case has been printed once; it has three fixes since, not yet
 > reprinted. Run the bring-up test below on each board you build.
 
 **Contents:** [Photos](#photos) · [Why use it](#why-use-it) · [54 and 5C](#powermux-54-and-powermux-5c) ·
@@ -322,7 +322,7 @@ build time) and match the full quotes. The other columns use the parts-and-solde
   2.3 kg; JLC estimated about $25 by UPS to the US for a small order. Import duties depend on your country.
 - **Very large orders:** JLC may ask for Standard rather than Economic assembly above a few hundred boards (higher setup
   fee, small effect per board). Always check JLC's quote, as prices change; part prices have jumped overnight before.
-- **Case:** about 40 g of PETG for the base, lid and four light pipes (roughly $0.90 of filament), plus four M3 × 18 cap
+- **Case:** about 40 g of PETG for the base, lid and four light pipes (roughly $0.90 of filament), plus four M3 × 20 cap
   screws and four M3 heat-set inserts.
 
 ## 3D-printed case
@@ -333,7 +333,7 @@ build time) and match the full quotes. The other columns use the parts-and-solde
 
 [`case/`](case/) has a parametric OpenSCAD case (base, lid and four light pipes), ready-to-print STLs and a fit check
 that tests the case against the real KiCad board model. It is 77.0 × 62.9 × 23.1 mm, prints without supports on a
-standard 0.4 mm nozzle (it fits a 180 × 180 mm bed such as a Bambu Lab A1 mini) and uses four M3 × 18 cap screws into
+standard 0.4 mm nozzle (it fits a 180 × 180 mm bed such as a Bambu Lab A1 mini) and uses four M3 × 20 cap screws into
 M3 heat-set inserts (4 mm long, for a 4.0 mm hole), which clamp both the board and the lid. The labels are engraved, so a
 single-colour printer is enough. It is adapted from the printed and fitted PowerMUX 5C case; the main difference is that
 the jack openings are slots open to the top of the wall, closed by keys on the lid, because the jacks overhang the board
