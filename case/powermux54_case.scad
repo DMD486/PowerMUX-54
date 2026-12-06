@@ -66,8 +66,9 @@ sw = [12.0, 44.2];  sw_top = 1.5;    // SW1 TEST (same TS-1187A as the 5C)
 alarm_screws = [[57.0, 54.4], [62.0, 54.4]];   // KF301 screw heads, above the pins
 lip_gaps = [[30.5, 51.0], [53.5, 65.5]];        // KiCad x ranges where the front lip is left out (LED row, J4 screws)
 pillar_d = 7.0;            // lid clamp pillar (wall 1.8 mm round the screw)
-pillar_trim = 0.5;         // pillars end this far short of the board: with the inserts fitted, full-length pillars held
-                           // the lid 0.5 mm proud of the walls
+pillar_trim = 0.7;         // pillars end this far short of the board: with the inserts fitted, full-length pillars held
+                           // the lid 0.5 mm proud of the walls, and at 0.5 mm the second print still stood slightly
+                           // proud, resting on the pillars rather than the walls (0.7 since 2026-12-06)
 collar_d = 10.0;  collar_h = 2.5;   // tapered collar where each pillar meets the lid, ending well above the parts
 head_d = 6.7;  head_h = 1.6;        // M3 cap-screw head recess in the lid's top face. The heads measure 5.5-5.6 mm;
                                     // 6.7 mm (was 6.2) lets a screw that goes in slightly off-axis still seat
