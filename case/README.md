@@ -9,9 +9,10 @@
 `powermux54_case.scad` is a parametric OpenSCAD model with three printable parts (base, lid, light pipe). Its dimensions
 come from the KiCad board and the connector drawings.
 
-**Status: printed once; one fix since.** On the first print the lid stood 0.5 mm proud of the walls once the heat-set
-inserts were fitted, so the lid's four clamp pillars are now 0.5 mm shorter (`pillar_trim`). The corrected lid hasn't been
-printed yet. The model is adapted from the [PowerMUX 5C](https://github.com/DMD486/PowerMUX-5C) case, which has been
+**Status: printed once; two lid fixes since.** On the first print the lid stood 0.5 mm proud of the walls once the
+heat-set inserts were fitted, so the lid's four clamp pillars are now 0.5 mm shorter (`pillar_trim`). The screw-head
+recesses are also 0.5 mm wider (6.7 mm), so a screw that goes in slightly off-axis still seats. The corrected lid hasn't
+been printed yet. The model is adapted from the [PowerMUX 5C](https://github.com/DMD486/PowerMUX-5C) case, which has been
 printed and fitted (see its [`case/`](https://github.com/DMD486/PowerMUX-5C/tree/main/case)). It keeps that case's construction: screws through the lid into
 heat-set inserts, a locating lip, push-in light pipes and engraved labels sized for a 0.4 mm nozzle. It includes the
 5C's fixes from its first print. `fit_check.py` places the real KiCad board model inside the rendered parts and finds
@@ -64,7 +65,7 @@ KiCad's y axis points the other way to OpenSCAD's. Without that, the case would 
 | Walls, floor, lid | 2.0 mm |
 | Board | On 4 mm standoffs. The jacks, terminal and pigtail are through-hole: **trim their leads to 3 mm or less** under the board. |
 | Clearance over the board | 13.5 mm (`above`). The DC jacks (11.0 mm) run under the lid's 2 mm locating lip at the rear and front, with 0.5 mm clear. The KF301 terminal is 10.0 mm. The optional C4 (about 10 mm) also fits. |
-| Fixing | **4 × M3×18 cap screws** go through the lid, down lid pillars, through the board's mounting holes and into M3 heat-set inserts in the standoffs. The inserts can be up to 4.8 mm long, e.g. M3 × 4. The insert holes are blind, stopping 1.2 mm above the bottom. One set of screws holds both the board and the lid; each screw reaches about 2.5 mm into its insert. The lid pillars end 0.5 mm short of the board (`pillar_trim`): with the inserts fitted, full-length pillars held the lid 0.5 mm proud of the walls. |
+| Fixing | **4 × M3×18 cap screws** go through the lid, down lid pillars, through the board's mounting holes and into M3 heat-set inserts in the standoffs. The inserts can be up to 4.8 mm long, e.g. M3 × 4. The insert holes are blind, stopping 1.2 mm above the bottom. One set of screws holds both the board and the lid; each screw reaches about 2.5 mm into its insert. The lid pillars end 0.5 mm short of the board (`pillar_trim`): with the inserts fitted, full-length pillars held the lid 0.5 mm proud of the walls. The head recesses in the lid's top are 6.7 mm across and 1.6 mm deep (`head_d`, `head_h`): the heads measure 5.5–5.6 mm, and the extra room lets a screw that goes in slightly off-axis still seat. |
 | Bottom | Completely flat, for printing. Stick-on rubber feet can go anywhere on it. |
 | Labels | Engraved 0.8 mm deep. LED letters 3.0 mm, T 3.2 mm, wall labels 3.4 mm, title 6.0 mm. These are the 5C's sizes (its title was 4.6 mm), which print legibly on a standard 0.4 mm nozzle. |
 
@@ -135,6 +136,7 @@ kicad-cli pcb export stl --subst-models -f -o case/board/powermux54_board.stl pc
 - **Lid keys:** they have 0.2 mm clearance each side (`key_gap`). If they bind, increase it.
 - **Pigtail hole:** 5.5 mm. Check your cable passes freely; adjust `pig_hole_d` if not.
 - **Alarm screws:** the holes are over the KF301 pins. Move `alarm_screws` if a screwdriver misses.
+- **Screw heads:** if a head still catches the edge of its recess, increase `head_d` (6.7 mm now).
 - **Lid seating:** the lid should sit flat on the walls with the screws tight. If it still stands proud, increase `pillar_trim`; if the board is loose under the pillars, reduce it.
 - **Lid lip:** if it's tight, increase the 0.25 mm offset in `lid()`, as on the 5C.
 - **Opening positions:** these follow the KiCad placement. If a connector, LED or SW1 moves, update the coordinates at the top of the `.scad` file and re-export the board STL before running the fit check.

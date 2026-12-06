@@ -26,7 +26,7 @@ together.
 > **Project status: built.** Rev F boards have been built and assembled by JLCPCB (photos below). The files here are
 > rev F with an updated silkscreen: the 5 A rating, a printed legend and the PowerMUX logo on the back, and a larger open-source-hardware
 > logo on the front. The only copper change is two ground stitching vias removed from under the new back logo (see
-> [Revision history](#revision-history)). The 3D-printed case has been printed once; its lid has one fix since, not yet
+> [Revision history](#revision-history)). The 3D-printed case has been printed once; its lid has two fixes since, not yet
 > reprinted. Run the bring-up test below on each board you build.
 
 **Contents:** [Photos](#photos) · [Why use it](#why-use-it) · [54 and 5C](#powermux-54-and-powermux-5c) ·

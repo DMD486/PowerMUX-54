@@ -62,7 +62,8 @@ pillar_d = 7.0;            // lid clamp pillar (wall 1.8 mm round the screw)
 pillar_trim = 0.5;         // pillars end this far short of the board: with the inserts fitted, full-length pillars held
                            // the lid 0.5 mm proud of the walls
 collar_d = 10.0;  collar_h = 2.5;   // tapered collar where each pillar meets the lid, ending well above the parts
-head_d = 6.2;  head_h = 1.6;        // M3 cap-screw head recess in the lid's top face
+head_d = 6.7;  head_h = 1.6;        // M3 cap-screw head recess in the lid's top face. The heads measure 5.5-5.6 mm;
+                                    // 6.7 mm (was 6.2) lets a screw that goes in slightly off-axis still seat
 
 $fn = 48;
 FONT = "Liberation Sans:style=Bold";
