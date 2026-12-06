@@ -14,7 +14,7 @@ out = sys.argv[1]
 pcb_w, pcb_d, pcb_t = 72, 58.5, 1.6
 holes = [(3.5, 3.5), (68.5, 3.5), (3.5, 55.0), (68.5, 55.0)]
 wall = floor_t = lid_t = 2.0
-side_gap, end_gap, standoff_h, above = 0.5, 0.2, 4, 13.5
+side_gap, end_gap, standoff_h, above = 0.5, 0.2, 5.5, 13.5
 pcb_z = floor_t + standoff_h
 top_z = pcb_z + pcb_t
 lid_z = top_z + above
@@ -117,7 +117,7 @@ ax.text(5.5, top_z + 5.5, "DC jack 11.0", ha="center", va="center", fontsize=7, 
 ax.text(pcb_d - 5.5, top_z + 5.5, "J5 11.0", ha="center", va="center", fontsize=7, color="white")
 ax.text(29, lid_z - 1.6, f"lid underside {above} mm above the board", ha="center", fontsize=8)
 ax.text(29, pcb_z - 1.6, "4x M3x20 through lid pillars + board", ha="center", fontsize=7, color="#475569")
-ax.text(29, pcb_z - 3.4, "board on 4 mm standoffs, M3 heat-set inserts", ha="center", fontsize=7)
+ax.text(29, pcb_z - 3.4, "board on 5.5 mm standoffs, M3 heat-set inserts", ha="center", fontsize=7)
 ax.annotate("", xy=(oy0 - 3, 0), xytext=(oy0 - 3, H), arrowprops=dict(arrowstyle="<->", lw=0.8))
 ax.text(oy0 - 4, H / 2, f"{H:.1f}", ha="right", va="center", fontsize=9)
 ax.text(oy0 + 1, H + 1.5, "rear", fontsize=8); ax.text(oy1 - 5, H + 1.5, "front", fontsize=8)

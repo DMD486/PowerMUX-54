@@ -9,10 +9,12 @@
 `powermux54_case.scad` is a parametric OpenSCAD model with three printable parts (base, lid, light pipe). Its dimensions
 come from the KiCad board and the connector drawings.
 
-**Status: printed once; three fixes since.** On the first print the lid stood 0.5 mm proud of the walls once the
+**Status: printed twice; four fixes in all.** On the first print the lid stood 0.5 mm proud of the walls once the
 heat-set inserts were fitted, so the lid's four clamp pillars are now 0.5 mm shorter (`pillar_trim`). The screw-head
 recesses are 0.5 mm wider (6.7 mm), so a screw that goes in slightly off-axis still seats. The base's insert holes now go
-1.4 mm deeper, so the easier-to-find M3 × 20 screws fit. The corrected parts haven't been printed yet. The model is adapted from the [PowerMUX 5C](https://github.com/DMD486/PowerMUX-5C) case, which has been
+1.4 mm deeper, so the easier-to-find M3 × 20 screws fit. On the second print the M3 × 20 tips pushed through the 0.6 mm
+floor under each hole and dented the case bottom, so the board now sits 1.5 mm higher (5.5 mm standoffs) and the floor
+under each hole is 1.2 mm: the tips stop 1.8 mm short of it. That version hasn't been printed yet. The model is adapted from the [PowerMUX 5C](https://github.com/DMD486/PowerMUX-5C) case, which has been
 printed and fitted (see its [`case/`](https://github.com/DMD486/PowerMUX-5C/tree/main/case)). It keeps that case's construction: screws through the lid into
 heat-set inserts, a locating lip, push-in light pipes and engraved labels sized for a 0.4 mm nozzle. It includes the
 5C's fixes from its first print. `fit_check.py` places the real KiCad board model inside the rendered parts and finds
@@ -50,7 +52,7 @@ no collisions (see "Fit check" below). The printable STLs are in `stl/`, and all
 | Face | Openings | Labels |
 |---|---|---|
 | **Rear** | Two 11.5 mm-wide slots for the input jacks, open to the top. Each is closed by the lid's key 12 mm above the board, leaving an 11.5 × 12.3 mm opening round the jack face. That clears a plug overmold up to about 11 mm across. The jack noses sit 0.7 mm inside the wall's outer face. | IN A, IN B |
-| **Front** | The same jack slot for J5. A 5.5 mm round hole for the pigtail (J3) cable, centred 11.55 mm up (half the case height), with 6.8 mm of base wall above it. A 6 mm-high window in front of the KF301's wire entries. | OUT, OUT, ALARM |
+| **Front** | The same jack slot for J5. A 5.5 mm round hole for the pigtail (J3) cable, centred 12.3 mm up (half the case height), with 7.6 mm of base wall above it. A 6 mm-high window in front of the KF301's wire entries. | OUT, OUT, ALARM |
 | **Lid** | Light pipes over the four LEDs, a recessed TEST hole (press with a paperclip), and two 4.5 mm holes over the alarm terminal's screws | PowerMUX 54, one letter behind each LED (A = input A, B = input B, O = output, A = alarm), and T behind the TEST hole. They read correctly when standing at the front. |
 
 Seen from the front, the pigtail OUT is on the left, then the J5 OUT, then ALARM on the right. Seen from behind, IN B is
@@ -61,11 +63,11 @@ KiCad's y axis points the other way to OpenSCAD's. Without that, the case would 
 
 | Feature | Value |
 |---|---|
-| Outside size | **77.0 × 62.9 × 23.1 mm** (W × D × H) |
+| Outside size | **77.0 × 62.9 × 24.6 mm** (W × D × H) |
 | Walls, floor, lid | 2.0 mm |
-| Board | On 4 mm standoffs. The jacks, terminal and pigtail are through-hole: **trim their leads to 3 mm or less** under the board. |
+| Board | On 5.5 mm standoffs. The jacks, terminal and pigtail are through-hole: **trim their leads to 4.5 mm or less** under the board. |
 | Clearance over the board | 13.5 mm (`above`). The DC jacks (11.0 mm) run under the lid's 2 mm locating lip at the rear and front, with 0.5 mm clear. The KF301 terminal is 10.0 mm. The optional C4 (about 10 mm) also fits. |
-| Fixing | **4 × M3×20 cap screws** go through the lid, down lid pillars, through the board's mounting holes and into M3 heat-set inserts in the standoffs. The inserts can be up to 4.8 mm long, e.g. M3 × 4. The insert holes are blind, stopping 0.6 mm above the bottom (`insert_floor`), so the underside stays flat. One set of screws holds both the board and the lid. The heads seat 21.5 mm above the case bottom, so an M3 × 20's tip ends 1.5 mm above the bottom: through the whole insert and 0.9 mm short of the hole's floor. M3 × 18 also works (2.5 mm in the insert); M3 × 16 is too short (0.5 mm). Before 2026-12-05 the floor filled the holes back in up to 2.0 mm, so an M3 × 20 hit bottom before its head seated. The lid pillars end 0.5 mm short of the board (`pillar_trim`): with the inserts fitted, full-length pillars held the lid 0.5 mm proud of the walls. The head recesses in the lid's top are 6.7 mm across and 1.6 mm deep (`head_d`, `head_h`): the heads measure 5.5–5.6 mm, and the extra room lets a screw that goes in slightly off-axis still seat. |
+| Fixing | **4 × M3×20 cap screws** go through the lid, down lid pillars, through the board's mounting holes and into M3 heat-set inserts in the standoffs. The inserts can be up to 4.8 mm long, e.g. M3 × 4. The insert holes are blind, stopping 1.2 mm above the bottom (`insert_floor`), so the underside stays flat. One set of screws holds both the board and the lid. The heads seat 23.0 mm above the case bottom, so an M3 × 20's tip ends 3.0 mm above the bottom: through the insert and **1.8 mm short of the hole's floor**. That margin covers a screw at the long end of its tolerance (±0.4 mm), a deeper head recess or a thinner floor from the print. M3 × 18 also works (tip 5.0 mm up, 2.5 mm into the insert); M3 × 16 is too short. History: before 2026-12-05 the floor filled the holes back in up to 2.0 mm, so an M3 × 20 hit bottom before its head seated; then, with the holes at 0.6 mm and the board 1.5 mm lower, the tips pushed through the floor and dented the case bottom. The lid pillars end 0.5 mm short of the board (`pillar_trim`): with the inserts fitted, full-length pillars held the lid 0.5 mm proud of the walls. The head recesses in the lid's top are 6.7 mm across and 1.6 mm deep (`head_d`, `head_h`): the heads measure 5.5–5.6 mm, and the extra room lets a screw that goes in slightly off-axis still seat. |
 | Bottom | Completely flat, for printing. Stick-on rubber feet can go anywhere on it. |
 | Labels | Engraved 0.8 mm deep. LED letters 3.0 mm, T 3.2 mm, wall labels 3.4 mm, title 6.0 mm. These are the 5C's sizes (its title was 4.6 mm), which print legibly on a standard 0.4 mm nozzle. |
 

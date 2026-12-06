@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OPENSCAD = os.environ.get("OPENSCAD", r"C:\Program Files\OpenSCAD (Nightly)\openscad.com")
 SCAD = os.path.join(HERE, "powermux54_case.scad")
 OUT = os.path.join(HERE, "fit")
-PCB_W, PCB_Z = 72.0, 6.0          # board width; floor (2) + standoffs (4) = height of the board's underside
+PCB_W, PCB_Z = 72.0, 7.5          # board width; floor (2) + standoffs (5.5) = height of the board's underside
 HOLES = [(3.5, 3.5), (68.5, 3.5), (3.5, 55.0), (68.5, 55.0)]   # mounting holes (symmetric left-right, so the same in both frames)
 
 

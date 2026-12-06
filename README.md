@@ -26,8 +26,8 @@ together.
 > **Project status: built.** Rev F boards have been built and assembled by JLCPCB (photos below). The files here are
 > rev F with an updated silkscreen: the 5 A rating, a printed legend and the PowerMUX logo on the back, and a larger open-source-hardware
 > logo on the front. The only copper change is two ground stitching vias removed from under the new back logo (see
-> [Revision history](#revision-history)). The 3D-printed case has been printed once; it has three fixes since, not yet
-> reprinted. Run the bring-up test below on each board you build.
+> [Revision history](#revision-history)). The 3D-printed case has been printed twice; it has four fixes in all, the latest
+> not yet printed. Run the bring-up test below on each board you build.
 
 **Contents:** [Photos](#photos) · [Why use it](#why-use-it) · [54 and 5C](#powermux-54-and-powermux-5c) ·
 [What the LEDs mean](#what-the-leds-and-the-alarm-contact-mean) · [How it works](#how-it-works) ·
@@ -74,7 +74,7 @@ A single power brick is the most common single point of failure for a router, ga
   [Cost](#cost-by-volume)).
 - **Two ways to connect the device.** A fitted output jack (J5) for a short male-to-male cable, and solder pads with
   strain relief (J3) for a fixed pigtail.
-- **Small.** 72 × 58.5 mm; the optional 3D-printed case is 77.0 × 62.9 × 23.1 mm.
+- **Small.** 72 × 58.5 mm; the optional 3D-printed case is 77.0 × 62.9 × 24.6 mm.
 - **Open and scripted.** KiCad 10 board, the scripts that generate it, Gerbers, BOM, placement file, a parametric
   OpenSCAD case and a fit check, all under the CERN-OHL-W open-hardware licence.
 
@@ -93,7 +93,7 @@ supply voltages.
 | Diagnostics supply | A ~7.5 V logic rail made from the 54 V output | Runs straight from the 5 V output |
 | Alarm contact | Optocoupler, 5 kV isolation, 35 V / 50 mA, screw terminal | Optocoupler, 3.75 kV isolation, 80 V / 50 mA, push-in terminal |
 | Assembly | SMD plus four through-hole parts that JLC hand-solders | All SMD, nothing hand-soldered |
-| Board / case | 72 × 58.5 mm / 77.0 × 62.9 × 23.1 mm | 60 × 50 mm / 65.0 × 54.4 × 16.6 mm |
+| Board / case | 72 × 58.5 mm / 77.0 × 62.9 × 24.6 mm | 60 × 50 mm / 65.0 × 54.4 × 16.6 mm |
 | Cost at 10 boards | about $8 each | about $6.50 each |
 
 **What they share:** the same four LEDs (A, B, Out and a flashing red alarm) with the same meanings, the same TEST button
@@ -332,7 +332,7 @@ build time) and match the full quotes. The other columns use the parts-and-solde
 | ![Case renders: closed from the front and the rear, lid lifted, base from above](case/case_render.png) | ![Case lid, top and underside](case/lid_render.png) |
 
 [`case/`](case/) has a parametric OpenSCAD case (base, lid and four light pipes), ready-to-print STLs and a fit check
-that tests the case against the real KiCad board model. It is 77.0 × 62.9 × 23.1 mm, prints without supports on a
+that tests the case against the real KiCad board model. It is 77.0 × 62.9 × 24.6 mm, prints without supports on a
 standard 0.4 mm nozzle (it fits a 180 × 180 mm bed such as a Bambu Lab A1 mini) and uses four M3 × 20 cap screws into
 M3 heat-set inserts (4 mm long, for a 4.0 mm hole), which clamp both the board and the lid. The labels are engraved, so a
 single-colour printer is enough. It is adapted from the printed and fitted PowerMUX 5C case; the main difference is that
@@ -397,7 +397,7 @@ Everything is meant to be changed:
 | Rev | Changes |
 |---|---|
 | **F** (current files, silkscreen update of 2026-12-04) | **Rating:** 5 A instead of 3.9 A, on the front ("54V 5A max") and in the back legend; see [`CURRENT_RATING.md`](CURRENT_RATING.md). The built boards say 3.9 A and are otherwise the same. **Back:** a printed legend explaining each LED, the alarm contact and the licence, and the PowerMUX logo along the rear edge, replacing JLC's order-number placeholder. **Front:** the open-source-hardware logo grows from 6.8 to 8.0 mm wide. Two ground stitching vias under the new back logo are removed; nothing else in the copper changed, and the BOM and placement file are unchanged. |
-| **F** (as built) | Named PowerMUX 54. 72 × 58.5 mm (27 % smaller than rev E), inputs on the rear edge and outputs on the front, 11 mm-tall jacks so the case is 23.1 mm tall. J3 pigtail pads plus a fitted J5 output jack. Hand-routed power paths with an 11 mm bottom-layer output strip. No bulk capacitor (three 100 nF ceramics, optional C4). Test pads for VOUT, RAIL, REF and GND. Every part except the LEDs has a readable designator. All through-hole parts hand-soldered by JLC. |
+| **F** (as built) | Named PowerMUX 54. 72 × 58.5 mm (27 % smaller than rev E), inputs on the rear edge and outputs on the front, 11 mm-tall jacks so the case is 24.6 mm tall. J3 pigtail pads plus a fitted J5 output jack. Hand-routed power paths with an 11 mm bottom-layer output strip. No bulk capacitor (three 100 nF ceramics, optional C4). Test pads for VOUT, RAIL, REF and GND. Every part except the LEDs has a readable designator. All through-hole parts hand-soldered by JLC. |
 | A–E | Development versions: rev C moved to two LM5050-1 ideal diodes; rev D added the flashing red LED and the isolated alarm contact; rev E added the precise 49 V detectors, the TEST button and self-clearing alarms. |
 
 `pcb/back_silk.py` and `pcb/logo_update.py` made the silkscreen update on the routed board. `pcb/build_board.py` and

@@ -14,7 +14,7 @@ import trimesh
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PCB_W, PCB_Z, PCB_T = 72.0, 6.0, 1.6
+PCB_W, PCB_Z, PCB_T = 72.0, 7.5, 1.6
 SS = 2   # supersampling
 
 

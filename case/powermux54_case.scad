@@ -19,18 +19,20 @@ holes = [[3.5, 3.5], [68.5, 3.5], [3.5, 55.0], [68.5, 55.0]];
 wall = 2.0;  floor_t = 2.0;  lid_t = 2.0;
 side_gap = 0.5;            // left/right clearance
 end_gap = 0.2;             // front/rear: the board sits between the end walls; the DC jacks' noses go into the walls
-standoff_h = 4;            // floor top to PCB bottom. The jacks, terminal and pigtail are through-hole: trim their leads
-                           // to 3 mm or less under the board.
+standoff_h = 5.5;          // floor top to PCB bottom (was 4: raised 1.5 mm on 2026-12-06 so the M3 x 20 tips stop well
+                           // clear of the case bottom). The jacks, terminal and pigtail are through-hole: trim their
+                           // leads to 4.5 mm or less under the board.
 above = 13.5;              // PCB top to lid underside. Tallest parts: the DC jacks (11.0 mm), which reach the rear and
                            // front walls under the lid's 2 mm locating lip: lip bottom 11.5 mm, so 0.5 mm clear. The
                            // KF301 terminal is 10.0 mm.
-                           // Screws: M3 x 20 (M3 x 18 is hard to find). The head seats 21.5 mm above the case bottom, so a
-                           // 20 mm screw's tip ends 1.5 mm above the bottom: it passes right through the insert and into
-                           // the empty hole below it, 0.9 mm short of the hole's floor. M3 x 18 also works (2.5 mm in the
-                           // insert); M3 x 16 is too short (0.5 mm).
+                           // Screws: M3 x 20 (M3 x 18 is hard to find). The head seats 23.0 mm above the case bottom, so a
+                           // 20 mm screw's tip ends 3.0 mm above the bottom, 1.8 mm short of the hole's floor (at 1.2).
+                           // That leaves room for a long screw, a deep head recess or a short print. (With the board 1.5 mm
+                           // lower, the first print's tips pushed through the 0.6 mm floor under each hole.) M3 x 18 also
+                           // works (tip 5.0 mm up, 2.5 mm into the insert); M3 x 16 is too short.
 insert_d = 4.0;  insert_h = 4.8; // M3 heat-set insert, up to 4.8 mm long (e.g. M3 x 4), pressed flush with the standoff top
-insert_floor = 0.6;              // the insert hole is blind: it stops this far above the bottom, so the underside of the
-                                 // case is still completely flat. (Before 2026-12-05 the floor filled the hole back in up
+insert_floor = 1.2;              // the insert hole is blind: it stops this far above the bottom, so the underside of the
+                                 // case is still completely flat (was 0.6, which the screw tips could push out). (Before 2026-12-05 the floor filled the hole back in up
                                  // to 2.0 mm, so a 20 mm screw hit bottom 0.5 mm before its head seated.)
 screw_clear = 3.4;
 
