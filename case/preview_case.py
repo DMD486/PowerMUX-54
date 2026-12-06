@@ -116,7 +116,7 @@ ax.add_patch(Rectangle((50.4, top_z), 7.6, 10.0, fc="#0f766e", ec="none", alpha=
 ax.text(5.5, top_z + 5.5, "DC jack 11.0", ha="center", va="center", fontsize=7, color="white")
 ax.text(pcb_d - 5.5, top_z + 5.5, "J5 11.0", ha="center", va="center", fontsize=7, color="white")
 ax.text(29, lid_z - 1.6, f"lid underside {above} mm above the board", ha="center", fontsize=8)
-ax.text(29, pcb_z - 1.6, "4x M3x18 through lid pillars + board", ha="center", fontsize=7, color="#475569")
+ax.text(29, pcb_z - 1.6, "4x M3x20 through lid pillars + board", ha="center", fontsize=7, color="#475569")
 ax.text(29, pcb_z - 3.4, "board on 4 mm standoffs, M3 heat-set inserts", ha="center", fontsize=7)
 ax.annotate("", xy=(oy0 - 3, 0), xytext=(oy0 - 3, H), arrowprops=dict(arrowstyle="<->", lw=0.8))
 ax.text(oy0 - 4, H / 2, f"{H:.1f}", ha="right", va="center", fontsize=9)
