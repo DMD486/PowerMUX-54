@@ -205,6 +205,16 @@ design calculations.
 
 ## Bricks, jacks and the output (read this before ordering)
 
+### Recommended voltage range
+
+| What you need | DC voltage on each input |
+|---|---|
+| **All functions** (failover, LEDs, alarm LED and alarm contact) | **51 to 58 V** |
+| **Failover only** (ignore the input LEDs, alarm LED and alarm contact) | **12 to 58 V** |
+
+Use two supplies of the same voltage, and stay within 5 A. The output is not regulated: the device gets the input voltage,
+less a small drop. The failover-only range comes from the datasheets and has not been bench-tested.
+
 - **Bricks:** 54 V DC, centre positive, on a 5.5 × 2.1 mm plug (11.5 mm barrel). They should hold **at least about 51 V
   under load**, so the 49 V detector never trips falsely, and stay **at or below 58 V**, the TVS diodes' working voltage.
   Use two bricks of the same size, each able to carry the device's full load. Check the polarity of a new brick once with
@@ -326,6 +336,17 @@ build time) and match the full quotes. The other columns use the parts-and-solde
   screws and four M3 heat-set inserts.
 
 ## 3D-printed case
+
+| | |
+|---|---|
+The printed case:
+
+| | |
+|---|---|
+| ![Printed case, front: output openings and alarm terminal](photos/case_front.jpg) | ![Printed case, rear: inputs A and B](photos/case_rear.jpg) |
+| ![Printed case open: lid and board in the base](photos/case_open.jpg) | |
+
+Renders of the current design:
 
 | | |
 |---|---|

@@ -207,6 +207,11 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
         <p>A small source follower makes a ~7.5 V logic rail from the 54 V output. A precise 2.495 V reference and an LM393
           comparator watch each input; a second LM393 runs the alarm-LED flasher and drives the optocoupler for the alarm
           contact. Everything runs from the output, so the surviving brick keeps the monitoring alive.</p>
+        <h3>Recommended voltage range</h3>
+        <p><strong>All functions:</strong> 51 to 58 V DC on each input.<br>
+          <strong>Failover only</strong> (ignore the input LEDs, alarm LED and alarm contact): 12 to 58 V DC, from the
+          datasheets, not bench-tested.<br>
+          Use two supplies of the same voltage and stay within 5 A.</p>
         <h3>Bricks and cables</h3>
         <p>Use two 54 V bricks of the same size, centre positive, each able to carry the full load and holding at least
           about 51 V under load. Connect the device with a short male-to-male cable on J5, or solder a pigtail to J3.</p>
@@ -251,6 +256,11 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
 
   <section id="case">
     <h2>3D-printed case</h2>
+    <div class="two">
+      <figure><img src="photos/case_front.jpg" alt="Printed case from the front, with the output openings and alarm terminal" loading="lazy"><figcaption>The printed case, front.</figcaption></figure>
+      <figure><img src="photos/case_rear.jpg" alt="Printed case from the rear, with inputs A and B" loading="lazy"><figcaption>Rear: inputs A and B.</figcaption></figure>
+      <figure><img src="photos/case_open.jpg" alt="Printed case open, with the lid beside the board in the base" loading="lazy"><figcaption>Open, with the board in the base.</figcaption></figure>
+    </div>
     <div class="two">
       <figure><img src="case/case_render.png" alt="Renders of the case: closed from the front and the rear, lid lifted, and the base from above" loading="lazy"><figcaption>The case with the board inside (renders).</figcaption></figure>
       <figure><img src="case/lid_render.png" alt="Renders of the case lid from above and from below" loading="lazy"><figcaption>Lid: light pipes A, B, O, A; T for TEST; two holes for the terminal screws.</figcaption></figure>
